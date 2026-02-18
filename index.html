@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة ضريبة القيمة المضافة</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#0f172a;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+.container{
+    background:#1e293b;
+    padding:30px;
+    border-radius:15px;
+    width:350px;
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+h2{
+    text-align:center;
+}
+input, select, button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border-radius:8px;
+    border:none;
+}
+button{
+    background:#22c55e;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+.result{
+    margin-top:15px;
+    padding:10px;
+    background:#334155;
+    border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>حاسبة ضريبة 15%</h2>
+
+<input type="number" id="amount" placeholder="ادخل المبلغ">
+
+<select id="type">
+    <option value="add">إضافة الضريبة</option>
+    <option value="remove">إزالة الضريبة</option>
+</select>
+
+<input type="number" id="vatRate" value="15" placeholder="نسبة الضريبة %">
+
+<button onclick="calculate()">احسب</button>
+
+<div class="result" id="result"></div>
+</div>
+
+<script>
+function calculate(){
+    let amount = parseFloat(document.getElementById("amount").value);
+    let vatRate = parseFloat(document.getElementById("vatRate").value);
+    let type = document.getElementById("type").value;
+
+    if(isNaN(amount) || isNaN(vatRate)){
+        document.getElementById("result").innerHTML = "ادخل قيمة صحيحة";
+        return;
+    }
+
+    let vat = amount * (vatRate/100);
+    let total;
+
+    if(type === "add"){
+        total = amount + vat;
+        document.getElementById("result").innerHTML =
+            "الضريبة: " + vat.toFixed(2) + " ريال<br>المجموع: " + total.toFixed(2) + " ريال";
+    } else {
+        total = amount / (1 + vatRate/100);
+        vat = amount - total;
+        document.getElementById("result").innerHTML =
+            "قيمة قبل الضريبة: " + total.toFixed(2) + " ريال<br>الضريبة: " + vat.toFixed(2) + " ريال";
+    }
+}
+</script>
+
+</body>
+</html>
